@@ -172,7 +172,7 @@ Set and confirm the root account password. You must set a non-empty root passwor
 | XFCE           | SDDM            | ~250 MB      |
 | Hyprland       | SDDM            | ~180 MB      |
 | i3wm           | SDDM            | ~120 MB      |
-| OpenBox        | SDDM            | ~120 MB      |
+| dwm            | SDDM            | ~100 MB      |
 
 Choosing _None_ installs a TTY-only system. You can add a desktop later from the installed system.
 
