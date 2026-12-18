@@ -7,9 +7,16 @@ description: Changes made through-out the project life-cycle related everything.
 
 **Repository:** [berserkarch-wiki](https://github.com/berserkarch/berserkarch-wiki.git)
 
-**Generated:** 2026-12-18 17:32:10
+**Generated:** 2026-12-18 18:16:06
 
 ## December 2026
+
+### 📦 Dependencies
+
+- **Updated extra changelog** ([9dc1da6](https://github.com/berserkarch/berserkarch-wiki/commit/9dc1da64cf15c666206dcbb3c314db489e00b4b6)) - *Gaurav Raj* `2026-12-18 18:14` *(1 files, +94/-4)*
+- **Updated core changelog** ([43aeb5f](https://github.com/berserkarch/berserkarch-wiki/commit/43aeb5f4df8dd5a2bda5e18acbf5c2edf1ec2604)) - *Gaurav Raj* `2026-12-18 17:50` *(1 files, +3/-1)*
+- **Updated core changelog** ([1e889a2](https://github.com/berserkarch/berserkarch-wiki/commit/1e889a2cb392974148e735bb19ba0d6169a5d3f7)) - *Gaurav Raj* `2026-12-18 17:38` *(1 files, +9/-1)*
+- **Updated changelogs** ([e2c721e](https://github.com/berserkarch/berserkarch-wiki/commit/e2c721ee21909b4b6de5e4cbcfafd4ab71942fdd)) - *Gaurav Raj* `2026-12-18 17:33` *(3 files, +423/-26)*
 
 ### 🔧 Other Changes
 
