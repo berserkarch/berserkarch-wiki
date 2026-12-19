@@ -17,7 +17,6 @@ import { Aside } from '@astrojs/starlight/components';
 | `Super + E` | Open file manager (Thunar) |
 | `Super + Space` | Open app launcher (rlaunch) |
 | `Super + Ctrl + P` | Open slaunch |
-| `Super + V` | Open clipboard history (cliphist + rofi) |
 | `Super + /` | Show keybinds hint overlay |
 | `Super + M` | Exit / shutdown (hyprshutdown) |
 
@@ -102,3 +101,22 @@ import { Aside } from '@astrojs/starlight/components';
 | `XF86AudioNext` | Next track |
 | `XF86AudioPlay` / `XF86AudioPause` | Play / Pause |
 | `XF86AudioPrev` | Previous track |
+
+## Berserker Shell
+
+Since `berserk-config-hyprland` 0.3.0, the Hyprland edition runs [Berserker](https://github.com/berserkarch/berserker) as its desktop shell: the bar, dock, notifications, clipboard history and lock screen. Its keys are loaded from `~/.config/berserker/hyprland.lua`, and you can change them in Berserker's **Settings > Binds**.
+
+| Shortcut | Action |
+|----------|--------|
+| `Super` (tap) | Launcher |
+| `Super + D` | Dashboard |
+| `Super + Shift + V` | Clipboard history |
+| `Super + .` / `Super + ,` | Emoji picker / Wallpapers |
+| `Super + T` / `Super + N` | tmux sessions / Notes |
+| `Super + Backspace` | Power menu |
+| `Super + Shift + B` | Show or hide the bar |
+| `Super + Alt + B` / `Super + Ctrl + Alt + B` | Restart / quit the shell |
+
+<Aside type="note">
+  Berserker skips any key Hyprland already binds, so the Hyprland keys on this page win. By default that leaves the workspace overview (`Super + Tab`), lock screen (`Super + L`), tools (`Super + S`) and region screenshot (`Super + Shift + S`) with no key. Open them from the bar or dashboard, or give them free keys in **Settings > Binds**.
+</Aside>
