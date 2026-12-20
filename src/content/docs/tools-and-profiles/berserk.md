@@ -9,6 +9,18 @@ You don't need to set anything up — on BerserkArch, `berserk` is ready to use 
 
 ---
 
+## What's new in v0.2.6
+
+- **Installing by category is more forgiving.** `berserk install -c web,recon` takes a comma-separated list, and category names ignore case and stray spaces (`-c "Web, recon"` works). A mistyped category now stops the install with an error instead of being silently skipped.
+- **`search -c` matches the exact category**, for tools and containers alike: `-c web` no longer returns containers tagged `webapp`.
+- **`list -c` has a CONTAINERS column**, so categories used only by containers no longer look empty.
+- **`berserk run` prefers an exact name**, ignoring case: `berserk run chrome` runs Chrome instead of reporting a clash with Chromium.
+- **The container catalog is checked when it loads.** Duplicate container names and the old group-based catalog format are reported as errors (run `berserk sync` to get the current catalog). A container with an undeclared category only produces a warning, and `list -d` keeps working even when a tool file in `packages/` is broken.
+- **`docker_data_dir` now applies to the catalog's `~/berserk/` volume paths**, so a custom data directory is where container data actually goes, and what `--docker-clean` deletes.
+- **Catalog updates** (after `berserk sync`): browser containers open `https://berserkarch.org/`, scanners and crackers such as nmap, sqlmap and hydra show their help instead of running against an example target, every container has a category, and there are new `llm` and `iot` profiles.
+
+---
+
 ## First steps
 
 Run `berserk doctor` to confirm all backends are available, then `berserk sync` to pull the latest curated catalog:
@@ -49,8 +61,11 @@ Install everything in a category — run `berserk list -c` to see what's availab
 
 ```bash
 berserk install --category <name>
-berserk install --category <name> --category <name>    # combine multiple
+berserk install -c web,recon                           # combine several, comma-separated
+berserk install --category <name> --category <name>    # or repeat the flag
 ```
+
+Category names ignore case. An unknown category stops the install with an error, and a category that only tags Docker containers has no tools to install.
 
 Install the full catalog:
 
@@ -91,7 +106,7 @@ berserk remove <tool> <tool>
 
 ```bash
 berserk search <query>                 # search across names, aliases, categories, descriptions
-berserk search -c <category>           # filter by category
+berserk search -c <category>           # filter tools and containers by exact category (case-insensitive)
 berserk search -p <profile>            # search within a profile
 berserk search -i                      # only show installed tools
 berserk search --available             # only show tools not yet installed
@@ -125,9 +140,12 @@ berserk search <query>                       # search containers by name
 berserk run <name>                           # run a container (replaces current process)
 berserk run <name> -t                        # open in a new kitty terminal window
 berserk run <name> -f "--rm --name foo"      # inject extra docker run flags
+berserk run "vs codium"                      # quote names that contain spaces
 ```
 
-Volume paths under `~/berserk/` are created automatically before the container launches. Run `berserk --docker-clean` to stop all containers, remove all images, and wipe the local volume data.
+`berserk run` picks the container whose name matches exactly, ignoring case. Otherwise the name must match part of exactly one container's name.
+
+Volume paths under `~/berserk/` are created automatically before the container launches, under your `docker_data_dir` if you set one. Run `berserk --docker-clean` to stop all containers, remove all images, and wipe the local volume data.
 
 ---
 
@@ -268,7 +286,7 @@ tools:
 
 ### Adding your own containers
 
-Create a YAML file under `/usr/share/berserk/containers/`. Categories referenced must exist in `categories.yaml`.
+Create a YAML file under `/usr/share/berserk/containers/`. Each file is a flat list of containers, and container names must be unique across all files. Categories should exist in `categories.yaml`; an undeclared one only produces a warning.
 
 ```yaml
 - name: my-kali
@@ -300,7 +318,7 @@ docker_data_dir: ~/berserk
 | `install_dir` | Where downloaded binaries land. berserk uses `sudo` if the directory isn't user-writable. |
 | `parallel` | Run installs and updates concurrently. System package manager calls are still serialized to avoid lock conflicts. |
 | `verbose` | Show raw output from pip, cargo, go, etc. instead of capturing it. Useful for debugging a failing install. |
-| `docker_data_dir` | Root path for container volume mounts. The `--docker-clean` flag deletes `<docker_data_dir>/{docker,containers}`. |
+| `docker_data_dir` | Root path for container volume mounts: catalog paths under `~/berserk/{docker,containers}/` are moved under it. The `--docker-clean` flag deletes `<docker_data_dir>/{docker,containers}`. |
 
 **Global flags** (pass on any command):
 
